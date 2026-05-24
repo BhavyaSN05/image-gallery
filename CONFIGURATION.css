@@ -1,0 +1,368 @@
+/* ===== Image Gallery Configuration ===== */
+
+/**
+ * GALLERY CONFIGURATION GUIDE
+ * 
+ * This file documents all customization options for the Image Gallery.
+ * Edit the values below and in styles.css to personalize your gallery.
+ */
+
+/* ========================================
+   1. CHANGING IMAGES
+   ======================================== */
+
+// File: script.js (Around line 15)
+// 
+// Option A: Using Image URLs (Best for web images)
+// this.images = [
+//     {
+//         id: 1,
+//         title: 'Image Title',
+//         src: 'https://example.com/image.jpg',  // Full URL
+//         category: 'nature',
+//         description: 'Image description'
+//     }
+// ];
+//
+// Option B: Using Local Images (Images in same folder)
+// this.images = [
+//     {
+//         id: 1,
+//         title: 'Local Image',
+//         src: './images/photo.jpg',  // Relative path
+//         category: 'nature',
+//         description: 'Local image description'
+//     }
+// ];
+
+/* ========================================
+   2. COLOR CUSTOMIZATION
+   ======================================== */
+
+// File: styles.css (Around line 8)
+//
+// :root {
+//     --primary-color: #ff6b6b;        // Main accent (buttons, hover effects)
+//     --secondary-color: #4ecdc4;      // Secondary accent (icons, borders)
+//     --dark-color: #2c3e50;           // Dark text, dark backgrounds
+//     --light-color: #ecf0f1;          // Light backgrounds
+//     --text-color: #333;              // Regular text color
+//     --shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+//     --shadow-hover: 0 15px 40px rgba(0, 0, 0, 0.2);
+//     --transition: all 0.3s ease;     // Speed of animations
+// }
+
+// Color Schemes:
+// Vibrant:  --primary-color: #e74c3c;  --secondary-color: #3498db;
+// Cool:     --primary-color: #3498db;  --secondary-color: #9b59b6;
+// Warm:     --primary-color: #f39c12;  --secondary-color: #e74c3c;
+// Nature:   --primary-color: #27ae60;  --secondary-color: #16a085;
+
+/* ========================================
+   3. ANIMATION SPEED
+   ======================================== */
+
+// In styles.css, change --transition duration:
+// Default:  --transition: all 0.3s ease;
+// Slower:   --transition: all 0.5s ease;
+// Faster:   --transition: all 0.1s ease;
+
+// Animation speeds (in milliseconds):
+// 0.1s   = Very fast (100ms)
+// 0.3s   = Default, smooth (300ms)
+// 0.5s   = Slower, more elegant (500ms)
+// 1s     = Very slow, dramatic (1000ms)
+
+/* ========================================
+   4. RESPONSIVE BREAKPOINTS
+   ======================================== */
+
+// Current breakpoints in styles.css:
+// Desktop:       >= 1024px (4-5 columns)
+// Tablet:        768px - 1024px (3 columns)
+// Mobile:        480px - 768px (2 columns)
+// Small Mobile:  < 480px (1 column)
+
+// To change, edit @media queries in styles.css around line 740+
+
+/* ========================================
+   5. ADDING CATEGORIES
+   ======================================== */
+
+// Step 1: Add button in index.html
+// <button class="filter-btn" data-filter="new-category">New Category</button>
+
+// Step 2: Add images with new category in script.js
+// category: 'new-category'
+
+// Step 3: Done! Filtering works automatically.
+
+/* ========================================
+   6. CUSTOMIZING LAYOUT
+   ======================================== */
+
+// Grid columns (in styles.css, .gallery-grid):
+// Current: grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+// Wider items:  minmax(350px, 1fr)
+// Narrower items: minmax(200px, 1fr)
+// Specific columns: repeat(3, 1fr) - always 3 columns
+
+// Gap between items:
+// Current: gap: 30px;
+// Smaller: gap: 15px;
+// Larger: gap: 50px;
+
+/* ========================================
+   7. CUSTOMIZING TEXT
+   ======================================== */
+
+// In index.html:
+// - Logo text: "Image Gallery"
+// - Header nav: Gallery, About, Contact
+// - Titles in sections: Change h2 text
+// - Footer: Copyright text and year
+
+// In script.js:
+// - Image titles, descriptions, categories
+
+/* ========================================
+   8. CUSTOMIZING FONTS
+   ======================================== */
+
+// Current font: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif
+// In styles.css, change body { font-family: ... }
+
+// Options:
+// Sans-serif (Modern):
+//   'Segoe UI', Tahoma, Geneva, Verdana, sans-serif
+//   system-ui, -apple-system, sans-serif
+//   'Arial', sans-serif
+
+// Google Fonts (Add to HTML head):
+// <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+// Then use: font-family: 'Poppins', sans-serif;
+
+/* ========================================
+   9. SHADOW & DEPTH
+   ======================================== */
+
+// In :root section of styles.css:
+// --shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+// --shadow-hover: 0 15px 40px rgba(0, 0, 0, 0.2);
+
+// Lighter shadows:
+// --shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+// --shadow-hover: 0 8px 16px rgba(0, 0, 0, 0.1);
+
+// Darker shadows:
+// --shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+// --shadow-hover: 0 20px 50px rgba(0, 0, 0, 0.3);
+
+/* ========================================
+   10. BUTTON STYLING
+   ======================================== */
+
+// Filter buttons in styles.css (.filter-btn):
+// padding: 10px 25px;        // Inner spacing
+// border-radius: 50px;       // 50px = pill shape, 5px = rounded square
+// font-size: 16px;           // Text size
+// border: 2px solid ...;     // Border thickness
+
+// Change from gradient fill to solid:
+// Instead of ::before animation, use:
+// .filter-btn:hover {
+//     background: var(--primary-color);
+//     color: white;
+// }
+
+/* ========================================
+   11. HEADER & NAVIGATION
+   ======================================== */
+
+// Sticky or scrollable:
+// Current: position: sticky; top: 0;
+// To make scrollable: remove "sticky" class
+
+// Background gradient:
+// Current: linear-gradient(135deg, var(--dark-color) 0%, var(--primary-color) 100%)
+// To change angle: 135deg can be 90deg (vertical), 45deg, etc.
+
+// Logo font size: 28px
+// Navigation gap: 30px (space between links)
+
+/* ========================================
+   12. LIGHTBOX CUSTOMIZATION
+   ===================================== */
+
+// Lightbox background opacity:
+// Current: rgba(0, 0, 0, 0.95)  // 95% opaque
+// More transparent: rgba(0, 0, 0, 0.7)
+// More opaque: rgba(0, 0, 0, 1)
+
+// Image info background:
+// Current: background: rgba(0, 0, 0, 0.5);
+// Change opacity 0.5 to something else
+
+// Button sizes:
+// Close button: 50px width/height
+// Nav buttons: padding 15px 20px
+
+/* ========================================
+   13. HOVER EFFECTS
+   ======================================== */
+
+// Gallery item hover effect:
+// Current: translateY(-10px) - moves up
+// Change to: translateY(-20px) - moves up more
+// Or: scale(1.05) - enlarges
+
+// Image hover effect:
+// Current: scale(1.1) - zooms to 110%
+// Change to: scale(1.2) - zooms to 120%
+
+// Opacity change:
+// Current: filter: brightness(0.8) - darkens 20%
+// Change to: brightness(0.6) - darkens 40%
+
+/* ========================================
+   14. FOOTER & CONTACT
+   ======================================== */
+
+// Footer background: var(--dark-color)
+// Contact section background: gradient
+// Social icons: Font Awesome icons
+// Change footer year: Find "2026" and update
+
+/* ========================================
+   15. MOBILE OPTIMIZATION
+   ======================================== */
+
+// All media queries are in styles.css starting around line 740
+// Key breakpoints:
+// @media (max-width: 1024px)  { } - Tablets
+// @media (max-width: 768px)   { } - Mobile
+// @media (max-width: 480px)   { } - Small phones
+
+// Adjust padding, gaps, font sizes for your preference
+
+/* ========================================
+   QUICK REFERENCE
+   ======================================== */
+
+/*
+File Locations:
+- index.html   : HTML structure, text content
+- styles.css   : Colors, layout, animations, responsive
+- script.js    : Images array, JavaScript logic
+
+Easiest Changes:
+1. Colors         -> Edit :root in styles.css
+2. Images         -> Edit images array in script.js
+3. Animation speed -> Edit --transition in :root
+4. Text content   -> Edit index.html sections
+
+Most Complex Changes:
+1. Layout changes -> Modify CSS Grid values
+2. New features   -> Add JavaScript code
+3. Custom fonts   -> Add Google Fonts link
+
+Testing Changes:
+1. Save file
+2. Refresh browser (Ctrl+F5 for hard refresh)
+3. Check in multiple browsers
+4. Test on mobile device
+*/
+
+/* ========================================
+   BEFORE & AFTER EXAMPLES
+   ======================================== */
+
+/* Example 1: Change primary color from red to blue */
+// BEFORE: --primary-color: #ff6b6b;
+// AFTER:  --primary-color: #3498db;
+// Result: All red elements become blue
+
+/* Example 2: Speed up animations */
+// BEFORE: --transition: all 0.3s ease;
+// AFTER:  --transition: all 0.1s ease;
+// Result: All transitions become 3x faster
+
+/* Example 3: Wider gallery columns */
+// BEFORE: grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+// AFTER:  grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+// Result: Fewer, wider columns
+
+/* Example 4: Different header gradient */
+// BEFORE: linear-gradient(135deg, var(--dark-color) 0%, var(--primary-color) 100%)
+// AFTER:  linear-gradient(90deg, var(--dark-color) 0%, var(--secondary-color) 100%)
+// Result: Horizontal gradient with secondary color
+
+/* ========================================
+   TROUBLESHOOTING CHANGES
+   ======================================== */
+
+/*
+If changes don't appear:
+1. Save the file (Ctrl+S)
+2. Refresh browser (Ctrl+F5 - hard refresh)
+3. Clear browser cache if needed
+4. Check for typos in CSS values
+5. Check browser console (F12) for errors
+
+If layout breaks:
+1. Check CSS syntax (missing semicolons, brackets)
+2. Revert to original and try again
+3. Make smaller, one change at a time
+4. Test in different browsers
+
+If images don't load:
+1. Check image URL is correct
+2. Check internet connection
+3. Try a different image URL
+4. Use absolute URLs instead of relative paths
+*/
+
+/* ========================================
+   RECOMMENDED CUSTOMIZATION ORDER
+   ======================================== */
+
+/*
+1. Change colors first        (affects whole gallery)
+2. Add your images            (personal touch)
+3. Adjust animation speed     (feel and polish)
+4. Modify layout              (if needed)
+5. Update text content        (titles, descriptions)
+6. Fine-tune spacing/sizing   (perfection)
+7. Test on mobile             (responsive check)
+8. Deploy and share!          (celebrate!)
+*/
+
+/* ========================================
+   Additional Resources
+   ======================================== */
+
+/*
+CSS:
+- Color picker: colorpicker.com
+- Box shadow generator: cssgenerator.org
+- Gradient generator: cssgradient.io
+
+Images:
+- Unsplash: unsplash.com (free)
+- Pexels: pexels.com (free)
+- Pixabay: pixabay.com (free)
+
+Fonts:
+- Google Fonts: fonts.google.com
+- Font Awesome: fontawesome.com (icons)
+
+Responsive Testing:
+- Browser DevTools: F12
+- Mobile simulators: responsively.app
+- Real devices: Test on your phone
+
+Color Schemes:
+- Coolors: coolors.co
+- Color Hunt: colorhunt.co
+- Adobe Color: color.adobe.com
+*/
